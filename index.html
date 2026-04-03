@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Caméra</title>
+</head>
+<body>
+
+<h2>Autorise la caméra</h2>
+
+<button onclick="startCamera()">Ouvrir caméra</button>
+<br><br>
+<video id="video" width="300" autoplay></video>
+
+<script>
+function startCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        document.getElementById("video").srcObject = stream;
+    })
+    .catch(() => alert("Permission refusée ou caméra indisponible"));
+}
+</script>
+
+</body>
+</html>
